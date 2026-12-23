@@ -73,7 +73,7 @@ Chạy trong thư mục TV4: `python -m unittest discover -s tests -v`
 | `test_recent.py` | 10 | TC3: rỗng, chưa đầy, vừa đầy, ghi đè, đối chiếu ngẫu nhiên với list, chi phí `push`/`latest` |
 | `test_storage.py` | 12 | Lưu rồi nạp không đổi, file rỗng, thiếu cột, dòng hỏng, BOM, dấu cách, không tự sắp xếp |
 | `test_gen_data.py` | 2 | Mã không trùng, đủ mức 1–5, hai file CSV đúng 10.000 và 100.000 dòng, đúng seed 42 |
-| `test_cli.py` | 15 | Từng mục menu, nhập sai, nạp lỗi, lưu lỗi (dùng engine giả) |
+| `test_cli.py` | 15 | Từng mục menu, nhập sai, nạp lỗi, lưu lỗi (dùng Engine thật) |
 | `test_tich_hop.py` | 3 | Một phiên đủ 6 chức năng với Engine thật (MC1, MC2, TC1, TC2, TC3), lưu rồi nạp lại |
 
 ## 3. Bằng chứng hiệu năng
