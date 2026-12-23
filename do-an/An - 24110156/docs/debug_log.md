@@ -1,6 +1,6 @@
 # Nhật ký debug – TV5
 
-Thành viên: [ĐIỀN họ và tên] – MSSV 24110156. Các lỗi dưới đây đều là lỗi em gặp thật khi viết bộ kiểm thử, nối Engine và đo benchmark.
+Thành viên: Nguyễn Phạm Phú Thiên Ân – MSSV 24110156. Các lỗi dưới đây đều là lỗi em gặp thật khi viết bộ kiểm thử, nối Engine và đo benchmark.
 
 | # | Lỗi | Loại | Trạng thái |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Thành viên: [ĐIỀN họ và tên] – MSSV 24110156. Các lỗi dưới đâ
 
 ## Lỗi #3 – Thư mục của TV5 nộp nhầm ra gốc repo, ngoài `do-an`
 
-- **Ngày / commit:** 20/12/2026; Pull request #4 (đặt nhầm chỗ); sửa bằng [ĐIỀN số PR hoặc commit đã chuyển thư mục vào `do-an` và xóa bản ở gốc].
+- **Ngày / commit:** 20/12/2026; Pull request #4 (đặt nhầm chỗ); sửa bằng commit fb59af5 (xóa bản ở gốc), Pull request #6 và #7 (đưa thư mục vào `do-an`).
 - **Triệu chứng:** sau khi merge PR #4, thư mục `An - 24110156` nằm ở gốc repo, cạnh `bai-tap` và `do-an`, trong khi mọi thành viên khác nằm trong `do-an/<Tên - MSSV>`.
 - **Hậu quả suy ra từ code:** `bench/adapters.py` tính đường dẫn tới `src` của Khang, Hậu, Duy từ thư mục `do-an` (`DOAN = HERE.parents[2]`). Nếu thư mục nằm ở gốc repo thì đường dẫn này sai và Engine không import được.
 - **Nguyên nhân gốc:** khi upload file lên GitHub, em đang đứng ở trang gốc của repo thay vì bên trong thư mục `do-an`; GitHub đặt file vào đúng nơi đang đứng.
