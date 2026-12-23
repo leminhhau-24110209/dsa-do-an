@@ -1,5 +1,5 @@
 """
-Test cho cli.py, dùng engine giả và giả lập bàn phím.
+Test cho cli.py, dùng Engine thật của nhóm và giả lập bàn phím.
 Chạy:  python -m unittest discover -s tests -v
 """
 import io
@@ -12,10 +12,8 @@ from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
-sys.path.insert(0, HERE)
 import cli  # noqa: E402
 import storage  # noqa: E402
-from fake_engine import FakeEngine  # noqa: E402
 
 
 def chay_voi(lenh, engine, file_luu, seq_max=0):
@@ -36,7 +34,7 @@ class TestCLI(unittest.TestCase):
             {"id": "BN000001", "name": "An", "urgency": 2, "seq": 1},
             {"id": "BN000002", "name": "Bình", "urgency": 5, "seq": 2},
         ])
-        self.engine = FakeEngine()
+        self.engine = cli.tao_engine()
         self.seq = cli.nap_du_lieu(self.engine, self.nap)
 
     def tearDown(self):
@@ -75,7 +73,7 @@ class TestCLI(unittest.TestCase):
             {"id": "BN000001", "name": "An", "urgency": 9, "seq": 1},
             {"id": "BN000002", "name": "Bình", "urgency": 5, "seq": 2},
         ])
-        e, out = FakeEngine(), io.StringIO()
+        e, out = cli.tao_engine(), io.StringIO()
         with redirect_stdout(out):
             self.assertEqual(cli.nap_du_lieu(e, self.nap), 2)
         self.assertIn("Bỏ qua BN000001", out.getvalue())
@@ -84,7 +82,7 @@ class TestCLI(unittest.TestCase):
     def test_file_nap_khong_ton_tai(self):
         out = io.StringIO()
         with patch("sys.argv", ["cli.py", self.nap + ".khong_co"]), redirect_stdout(out):
-            cli.main(FakeEngine())
+            cli.main(cli.tao_engine())
         self.assertIn("Không nạp được file", out.getvalue())
 
     def test_luu_loi_thi_khong_mat_phien(self):
@@ -117,7 +115,7 @@ class TestCLI(unittest.TestCase):
             {"id": "BN000001", "name": "An", "urgency": 2, "seq": 1},
             {"id": "BN000001", "name": "An", "urgency": 2, "seq": 2},
         ])
-        e = FakeEngine()
+        e = cli.tao_engine()
         out = io.StringIO()
         with redirect_stdout(out):
             cli.nap_du_lieu(e, self.nap)

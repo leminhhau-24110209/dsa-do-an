@@ -1,14 +1,18 @@
-﻿# DSA - Cau truc du lieu va giai thuat
+# Đồ án Cấu trúc dữ liệu và giải thuật – Nhóm 513
 
-Repo luu bai tap, code C++ cua mon DSA.
+Hệ thống quản lý hàng đợi và hồ sơ bệnh nhân phòng khám, viết bằng Python.
 
-## Cau truc
+## Cấu trúc
 
-- `bai-tap/` - bai tap tren lop, theo tuan
-- `do-an/` - do an nhom (ADT)
+- `do-an/` - đồ án nhóm, mỗi thành viên một thư mục
+- `bai-tap/` - bài tập trên lớp, theo tuần
 
-## Bien dich
+## Chạy chương trình
+
+Cần Python 3.10 trở lên, không cài thêm thư viện. Đứng ở thư mục gốc repo:
 
 ```
-g++ -std=c++17 -Wall -o main file.cpp
+python "do-an/Lê Quang Duy - 24110181/src/cli.py" "do-an/Lê Quang Duy - 24110181/data/demo.csv" demo_saved.csv
 ```
+
+Hướng dẫn đầy đủ: `do-an/Lê Quang Duy - 24110181/docs/HUONG_DAN_CHAY_CLI.md`.
